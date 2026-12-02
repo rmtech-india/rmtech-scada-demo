@@ -1,4 +1,4 @@
-# RMTECH Extrusion SCADA Demo
+# RMTECH Extrusion SCADA Demo — Branded V3
 
 A static, browser-based industrial SCADA demonstration portal for RMTECH.
 
@@ -28,3 +28,9 @@ All displayed values and alarms are **simulated demonstration data only**. This 
 7. Wait for DNS and HTTPS certificate provisioning, then test `https://demo.rmtech.in`.
 
 Do not edit or delete the DNS records or repository used by the existing `rmtech.in` website.
+
+
+## V3 Machine Mimic upgrade
+- Enhanced process-flow screen with line KPIs, five-asset flow layout and process detail cards.
+- All mimic values are tied to the browser simulation and refresh automatically.
+- Explicit demo-only disclaimer; no physical machine controls or live connections.

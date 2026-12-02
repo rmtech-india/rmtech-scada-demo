@@ -52,6 +52,9 @@
     $('mimicTemp').textContent=fmt(state.temps.reduce((a,b)=>a+b,0)/5,0)+'°C avg.';
     $('mimicVacuum').textContent=fmt(state.vacuum,2)+' bar';$('mimicSpeed').textContent=fmt(state.speed,1)+' m/min';
     $('mimicCut').textContent=fmt(state.cutLength,2)+' m length';$('mimicCoils').textContent=state.coils+' coils done';
+    const set=(id,value)=>{const el=$(id);if(el)el.textContent=value;};
+    set('mimicKpiSpeed',fmt(state.speed,1)+' m/min');set('mimicKpiRpm',fmt(state.rpm,0)+' RPM');set('mimicKpiLoad',fmt(state.load,0)+' %');set('mimicKpiOutput',Math.round(state.kg).toLocaleString('en-IN')+' kg');
+    set('mimicDetailTemp',fmt(state.temps.reduce((a,b)=>a+b,0)/5,0)+' °C');set('mimicDetailRpm',fmt(state.rpm,0)+' RPM');set('mimicDetailVac',fmt(state.vacuum,2)+' bar');set('mimicDetailWater',fmt(state.water,1)+' °C');set('mimicDetailCut',fmt(state.cutLength,2)+' m');set('mimicDetailCoils',String(state.coils));
     $('prodLength').textContent=Math.round(state.meters).toLocaleString('en-IN');$('avgSpeed').textContent=fmt(state.speed-1.2);
     $('goodOutput').textContent=Math.round(state.kg).toLocaleString('en-IN');$('coilCount').textContent=state.coils;
     $('activePower').textContent=fmt(state.power);$('energyPage').textContent=fmt(state.energy);$('voltage').textContent=Math.round(state.voltage);

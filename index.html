@@ -74,7 +74,14 @@
       <section class="page" id="page-mimic">
         <div class="page-intro"><div><h2>Extrusion line mimic</h2><p>Process-flow visualization of a five-machine production line.</p></div><span class="subtle-tag">ILLUSTRATIVE PROCESS VIEW</span></div>
         <article class="panel mimic-panel">
-          <div class="mimic-top"><span><i class="green-dot"></i> LINE RUNNING</span><span>Material flow direction <b class="accent">→</b></span></div>
+          <div class="mimic-top"><span><i class="green-dot"></i> LINE RUNNING <small class="mimic-auto">AUTO MODE · SIMULATED</small></span><span>RAW MATERIAL <b class="accent">→</b> FINISHED PRODUCT</span></div>
+          <div class="mimic-kpis">
+            <div><small>LINE SPEED</small><strong id="mimicKpiSpeed">42.8 <em>m/min</em></strong></div>
+            <div><small>EXTRUDER SCREW</small><strong id="mimicKpiRpm">78 <em>RPM</em></strong></div>
+            <div><small>MAIN MOTOR LOAD</small><strong id="mimicKpiLoad">64 <em>%</em></strong></div>
+            <div><small>SHIFT OUTPUT</small><strong id="mimicKpiOutput">10,270 <em>kg</em></strong></div>
+          </div>
+          <div class="mimic-stage-label"><span>PROCESS FLOW · 5 ASSETS</span><span>NOT TO SCALE</span></div>
           <div class="line-flow">
             <div class="flow-machine"><div class="machine-visual extruder"><div class="hopper"></div><div class="barrel"><i></i><i></i><i></i></div><div class="motor"></div></div><b>01 · EXTRUDER</b><small id="mimicTemp">185°C avg.</small><span class="mini-state">RUNNING</span></div>
             <div class="pipe-flow"><i></i><i></i><i></i></div>
@@ -88,7 +95,12 @@
           </div>
           <div class="mimic-legend"><span><i class="legend-dot green"></i> Running</span><span><i class="legend-dot amber"></i> Warning</span><span><i class="legend-dot red"></i> Fault</span><span><i class="legend-line"></i> Material flow</span></div>
         </article>
-        <div class="notice"><b>Demo note:</b> This animated mimic is an illustrative simulation. It does not start, stop, or control physical machinery.</div>
+        <div class="mimic-details">
+          <article class="panel"><div class="detail-head"><span class="detail-number">01</span><div><b>EXTRUSION & MELT</b><small>Heating zones · screw drive</small></div></div><div class="detail-reading"><span>Average barrel temperature</span><strong id="mimicDetailTemp">186 °C</strong></div><div class="detail-reading"><span>Screw speed</span><strong id="mimicDetailRpm">78 RPM</strong></div></article>
+          <article class="panel"><div class="detail-head"><span class="detail-number">02</span><div><b>CALIBRATION & COOLING</b><small>Vacuum · cooling water</small></div></div><div class="detail-reading"><span>Vacuum pressure</span><strong id="mimicDetailVac">-0.72 bar</strong></div><div class="detail-reading"><span>Water temperature</span><strong id="mimicDetailWater">22.4 °C</strong></div></article>
+          <article class="panel"><div class="detail-head"><span class="detail-number">03</span><div><b>DOWNSTREAM & TAKE-UP</b><small>Puller · cutting · winding</small></div></div><div class="detail-reading"><span>Cut length</span><strong id="mimicDetailCut">6.00 m</strong></div><div class="detail-reading"><span>Completed coils</span><strong id="mimicDetailCoils">14</strong></div></article>
+          </div>
+        <div class="notice"><b>Simulation disclaimer:</b> All values and animations on this screen are generated demo data for presentation only. No PLC, HMI, sensor or physical machine is connected. This screen cannot start, stop or control machinery.</div>
       </section>
 
       <section class="page" id="page-process">

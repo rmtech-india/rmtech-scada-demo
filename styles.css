@@ -11,3 +11,27 @@
 @media(max-width:1100px){.sidebar{width:220px}.main{padding:0 22px}.machine-grid{grid-template-columns:repeat(3,1fr)}.stats-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){.brand{min-height:72px;padding-bottom:18px}.brand-logo{max-width:185px;max-height:72px}.founder-id{display:none}.demo-ribbon{font-size:8px;letter-spacing:.3px}.sidebar{position:fixed;z-index:20;left:-260px;top:28px;bottom:0;width:248px;transition:left .25s;box-shadow:10px 0 30px #0008}.sidebar.open{left:0}.main{padding:0 14px}.menu-btn{display:block}.topbar{height:72px}.topbar h1{font-size:16px}.top-actions{gap:10px}.live-status{font-size:8px}.clock{font-size:10px}.avatar{width:28px;height:28px}.welcome-row h2,.page-intro h2{font-size:20px}.date-chip{display:none}.stats-grid{gap:9px}.stat-card{padding:13px;min-height:125px}.stat-value strong{font-size:23px}.machine-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.machine-card{padding:12px 10px}.machine-card h4{font-size:10px}.two-col,.process-grid{grid-template-columns:1fr}.panel{padding:14px}.section-heading{margin-top:6px}.report-grid{grid-template-columns:1fr}.report-card p{min-height:0}.footer{font-size:7px;gap:12px}.mimic-panel{overflow-x:auto}.mimic-legend{min-width:600px}.electrical-grid{grid-template-columns:repeat(2,1fr)}.alarm-summary{gap:7px}.alarm-summary>div{min-width:0;flex:1;padding:10px}.alarm-summary b{font-size:18px}}
 @media(max-width:390px){.brand-logo{max-width:175px}.stats-grid{grid-template-columns:1fr 1fr}.stat-value strong{font-size:20px}.machine-grid{grid-template-columns:1fr 1fr}.top-actions{gap:7px}.live-status{letter-spacing:0}.footer span:last-child{display:none}}
+
+
+/* V3 — enhanced extrusion process mimic */
+.mimic-auto{margin-left:10px;color:#6fc5ff;font-size:8px;letter-spacing:.7px}
+.mimic-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:15px 0 18px;border-bottom:1px solid var(--line)}
+.mimic-kpis>div{padding:11px 13px;background:#102238;border:1px solid #1b3a56;border-radius:7px;min-width:0}
+.mimic-kpis small{display:block;color:#7892aa;font:8px 'DM Mono';letter-spacing:.8px;margin-bottom:7px}
+.mimic-kpis strong{font:700 18px Manrope;color:#e7f4ff;white-space:nowrap}
+.mimic-kpis em{font:9px 'DM Mono';font-style:normal;color:#83a1ba}
+.mimic-stage-label{display:flex;justify-content:space-between;padding:17px 4px 0;color:#67839d;font:8px 'DM Mono';letter-spacing:1px}
+.line-flow{padding-top:30px;padding-bottom:28px}
+.flow-machine{position:relative}
+.flow-machine:before{content:'';position:absolute;inset:-12px -7px -9px;border:1px solid #1c3852;border-radius:8px;background:linear-gradient(180deg,#10243a55,transparent);z-index:0}
+.flow-machine>*{z-index:1}
+.machine-visual{filter:drop-shadow(0 5px 8px #0005)}
+.mimic-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.mimic-details .panel{padding:14px 16px}
+.detail-head{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #1b3046;margin-bottom:5px}
+.detail-number{display:grid;place-items:center;width:29px;height:29px;border-radius:7px;background:#163b5d;color:#73c7ff;font:700 11px 'DM Mono'}
+.detail-head b,.detail-head small{display:block}.detail-head b{font:700 9px 'DM Mono';letter-spacing:.5px;color:#d6e9fa}.detail-head small{font-size:9px;color:#7189a1;margin-top:4px}
+.detail-reading{display:flex;justify-content:space-between;gap:8px;padding:9px 0 2px;color:#8299af;font-size:9px}
+.detail-reading strong{font:600 10px 'DM Mono';color:#dcecff;white-space:nowrap}
+@media(max-width:900px){.mimic-details{grid-template-columns:1fr 1fr}.mimic-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.mimic-top{min-width:620px}.mimic-kpis{min-width:620px}.mimic-stage-label{min-width:620px}.line-flow{padding-top:25px}.mimic-details{grid-template-columns:1fr}.mimic-details .panel{padding:13px}.mimic-auto{display:none}}
