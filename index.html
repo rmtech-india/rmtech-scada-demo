@@ -5,36 +5,61 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07111f">
   <title>RMTECH | Extrusion SCADA Demo</title>
-  <meta name="description" content="RMTECH industrial automation, extrusion SCADA and IIoT demonstration platform. Founder: Ronak Makwana, Founder & Technology Director.">
+  <meta name="description" content="RMTECH industrial extrusion SCADA demonstration — complete 11-station extrusion line mimic with simulated data. Founder: Ronak Makwana, Founder & Technology Director.">
   <meta property="og:title" content="RMTECH | Industrial Extrusion SCADA Demo">
   <meta property="og:description" content="Industrial Automation • SCADA • IIoT — Innovate, Engineer, Transform.">
   <meta property="og:type" content="website">
-  <link rel="icon" type="image/png" href="assets/rmtech-logo.png">
+  <meta property="og:url" content="https://demo.rmtech.in">
+  <meta property="og:image" content="https://demo.rmtech.in/assets/rmtech-identity-bg.jpg">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+  <link rel="icon" type="image/png" sizes="256x256" href="assets/favicon-256.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="demo-ribbon"><span class="pulse"></span> SIMULATION MODE · DEMO DATA ONLY · NO LIVE MACHINE CONNECTION</div>
+  <!-- Shared SVG gradients used by the mimic illustrations -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="gSteel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3ebf3"/><stop offset=".35" stop-color="#9db0c3"/><stop offset=".7" stop-color="#5c7189"/><stop offset="1" stop-color="#34465a"/></linearGradient>
+      <linearGradient id="gSteelD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f93a8"/><stop offset=".5" stop-color="#47596d"/><stop offset="1" stop-color="#26364a"/></linearGradient>
+      <linearGradient id="gPaint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6fb0"/><stop offset=".5" stop-color="#1c4a7c"/><stop offset="1" stop-color="#112f50"/></linearGradient>
+      <linearGradient id="gPaintG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8fa3"/><stop offset=".5" stop-color="#4a5c70"/><stop offset="1" stop-color="#2c3b4d"/></linearGradient>
+      <linearGradient id="gWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3ab6e6" stop-opacity=".55"/><stop offset="1" stop-color="#0f6fa3" stop-opacity=".7"/></linearGradient>
+      <linearGradient id="gPipe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb2c6"/><stop offset=".4" stop-color="#5f758c"/><stop offset="1" stop-color="#33465a"/></linearGradient>
+      <linearGradient id="gMelt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#e2641e"/></linearGradient>
+      <linearGradient id="gRubber" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1b242e"/><stop offset=".5" stop-color="#3a4856"/><stop offset="1" stop-color="#1b242e"/></linearGradient>
+      <radialGradient id="gRoll" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#c9d5e1"/><stop offset=".6" stop-color="#6c8196"/><stop offset="1" stop-color="#2d3e50"/></radialGradient>
+      <radialGradient id="gGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".9"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>
+    </defs>
+  </svg>
+
+  <div class="demo-ribbon"><span class="pulse"></span><span>SIMULATION MODE</span><span>·</span><span>DEMO DATA ONLY</span><span>·</span><span>NO LIVE MACHINE CONNECTION</span></div>
   <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#" aria-label="RMTECH — Innovate, Engineer, Transform">
-        <img src="assets/rmtech-logo.png" alt="RMTECH — Innovate • Engineer • Transform" class="brand-logo">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#overview" aria-label="RMTECH — Innovate, Engineer, Transform">
+        <img src="assets/rmtech-logo.png" alt="RMTECH — Innovate • Engineer • Transform" class="brand-logo" width="1100" height="393">
       </a>
       <div class="plant-card">
         <div class="plant-icon">⌂</div>
-        <div><small>DEMO FACILITY</small><strong>Extrusion Line 01</strong><span><i class="green-dot"></i> Connected simulation</span></div>
+        <div><small>DEMO FACILITY</small><strong>Extrusion Line 01</strong><span><i class="dot"></i>Simulated data</span></div>
       </div>
       <div class="nav-label">WORKSPACE</div>
-      <nav class="nav">
-        <button class="nav-item active" data-page="overview"><span>▦</span> Overview</button>
-        <button class="nav-item" data-page="mimic"><span>⌁</span> Line Mimic</button>
-        <button class="nav-item" data-page="process"><span>◉</span> Process</button>
-        <button class="nav-item" data-page="production"><span>▤</span> Production</button>
-        <button class="nav-item" data-page="energy"><span>ϟ</span> Energy</button>
-        <button class="nav-item" data-page="alarms"><span>⚑</span> Alarms <b class="nav-count" id="navAlarmCount">2</b></button>
-        <button class="nav-item" data-page="reports"><span>▥</span> Reports</button>
+      <nav class="nav" id="nav">
+        <button class="nav-item active" data-page="overview"><span>▦</span>Overview</button>
+        <button class="nav-item" data-page="mimic"><span>⌁</span>Line Mimic</button>
+        <button class="nav-item" data-page="process"><span>◉</span>Process</button>
+        <button class="nav-item" data-page="production"><span>▤</span>Production</button>
+        <button class="nav-item" data-page="energy"><span>ϟ</span>Energy</button>
+        <button class="nav-item" data-page="alarms"><span>⚑</span>Alarms<b class="nav-count zero" id="navAlarmCount">0</b></button>
+        <button class="nav-item" data-page="reports"><span>▥</span>Reports</button>
+        <button class="nav-item" data-page="machines"><span>⚙</span>Machines</button>
       </nav>
       <div class="sidebar-bottom">
-        <div class="support-card"><div class="support-icon">✦</div><strong>Want this on your factory?</strong><p>Connect your machines to a secure, real-time SCADA platform.</p><a href="mailto:info@rmtech.in?subject=RMTECH%20SCADA%20Enquiry">Talk to RMTECH ↗</a></div>
+        <div class="support-card">
+          <strong>Want this on your factory?</strong>
+          <p>Connect your machines to a secure, real-time SCADA platform.</p>
+          <a href="https://wa.me/918238247266?text=Hello%20RMTECH%2C%20I%20watched%20the%20extrusion%20SCADA%20demo%20and%20would%20like%20to%20discuss%20my%20requirement." target="_blank" rel="noopener">WhatsApp RMTECH ↗</a><a href="tel:+918238247266">Call</a>
+        </div>
         <div class="side-foot">RMTECH · INNOVATE • ENGINEER • TRANSFORM</div>
       </div>
     </aside>
@@ -43,117 +68,36 @@
       <header class="topbar">
         <div class="top-left">
           <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+          <img class="top-logo" src="assets/rmtech-logo-sm.png" alt="RMTECH" width="420" height="150">
+          <span class="top-sep"></span>
           <div><div class="eyebrow">FACTORY DIGITALIZATION / EXTRUSION</div><h1 id="pageTitle">Plant Overview</h1></div>
         </div>
         <div class="top-actions">
-          <div class="live-status"><span class="pulse"></span> SIMULATED LIVE</div>
+          <div class="simctl" role="group" aria-label="Simulation controls (browser simulation only)">
+            <button class="sbtn go" data-sim="start">▶ Start</button>
+            <button class="sbtn warn" data-sim="pause">❚❚ Pause</button>
+            <button class="sbtn go" data-sim="resume">⏵ Resume</button>
+            <button class="sbtn reset" data-sim="reset">↺ Reset</button>
+          </div>
+          <div class="live-status" id="liveStatus"><span class="pulse"></span><span id="liveText">SIMULATED · RUNNING</span></div>
           <div class="clock" id="clock">--:--:--</div>
           <div class="founder-id"><strong>RONAK MAKWANA</strong><small>FOUNDER &amp; TECHNOLOGY DIRECTOR</small></div>
-          <div class="avatar" aria-label="RMTECH founder initials">RM</div>
         </div>
       </header>
 
-      <section class="page active" id="page-overview">
-        <div class="welcome-row"><div><h2>Extrusion Line <span class="accent">01</span></h2><p>Live operational snapshot · Automatic simulation</p></div><div class="date-chip">● SHIFT A &nbsp; 06:00 – 14:00</div></div>
-        <div class="stats-grid">
-          <article class="stat-card"><div class="stat-head"><span>LINE STATUS</span><span class="stat-icon cyan">◉</span></div><div class="stat-value"><span class="status-pill running">RUNNING</span></div><div class="stat-foot"><span class="green-text">● All systems simulated</span><span>5 assets</span></div></article>
-          <article class="stat-card"><div class="stat-head"><span>LINE SPEED</span><span class="stat-icon blue">↗</span></div><div class="stat-value"><strong id="lineSpeed">42.8</strong><em>m/min</em></div><div class="stat-foot"><span class="green-text">↗ Stable operation</span><span>Target 45.0</span></div></article>
-          <article class="stat-card"><div class="stat-head"><span>SHIFT PRODUCTION</span><span class="stat-icon purple">▤</span></div><div class="stat-value"><strong id="shiftMeters">8,420</strong><em>m</em></div><div class="stat-foot"><span class="muted">Shift target</span><span>12,000 m</span></div><div class="progress"><i id="productionProgress"></i></div></article>
-          <article class="stat-card"><div class="stat-head"><span>ENERGY TODAY</span><span class="stat-icon amber">ϟ</span></div><div class="stat-value"><strong id="energyToday">186.4</strong><em>kWh</em></div><div class="stat-foot"><span class="muted">Specific energy</span><span id="specificEnergy">0.82 kWh/kg</span></div></article>
-        </div>
+      <section class="page active" id="page-overview"></section>
+      <section class="page" id="page-mimic"></section>
+      <section class="page" id="page-process"></section>
+      <section class="page" id="page-production"></section>
+      <section class="page" id="page-energy"></section>
+      <section class="page" id="page-alarms"></section>
+      <section class="page" id="page-reports"></section>
+      <section class="page" id="page-machines"></section>
 
-        <div class="section-heading"><div><h3>Machine health</h3><p>Five connected virtual assets</p></div><span class="subtle-tag">AUTO REFRESH · 2 SEC</span></div>
-        <div class="machine-grid" id="machineGrid"></div>
-
-        <div class="two-col">
-          <article class="panel chart-panel"><div class="panel-head"><div><h3>Production trend</h3><p>Simulated output · last 60 minutes</p></div><span class="chart-unit">METERS / HOUR</span></div><div class="chart-wrap"><canvas id="productionChart"></canvas></div></article>
-          <article class="panel"><div class="panel-head"><div><h3>Active alarms</h3><p>Latest simulated events</p></div><button class="text-btn" data-goto="alarms">View all ↗</button></div><div id="alarmPreview" class="alarm-preview"></div></article>
-        </div>
-      </section>
-
-      <section class="page" id="page-mimic">
-        <div class="page-intro"><div><h2>Extrusion line mimic</h2><p>Process-flow visualization of a five-machine production line.</p></div><span class="subtle-tag">ILLUSTRATIVE PROCESS VIEW</span></div>
-        <article class="panel mimic-panel">
-          <div class="mimic-top"><span><i class="green-dot"></i> LINE RUNNING <small class="mimic-auto">AUTO MODE · SIMULATED</small></span><span>RAW MATERIAL <b class="accent">→</b> FINISHED PRODUCT</span></div>
-          <div class="mimic-kpis">
-            <div><small>LINE SPEED</small><strong id="mimicKpiSpeed">42.8 <em>m/min</em></strong></div>
-            <div><small>EXTRUDER SCREW</small><strong id="mimicKpiRpm">78 <em>RPM</em></strong></div>
-            <div><small>MAIN MOTOR LOAD</small><strong id="mimicKpiLoad">64 <em>%</em></strong></div>
-            <div><small>SHIFT OUTPUT</small><strong id="mimicKpiOutput">10,270 <em>kg</em></strong></div>
-          </div>
-          <div class="mimic-stage-label"><span>PROCESS FLOW · 5 ASSETS</span><span>NOT TO SCALE</span></div>
-          <div class="line-flow">
-            <div class="flow-machine"><div class="machine-visual extruder"><div class="hopper"></div><div class="barrel"><i></i><i></i><i></i></div><div class="motor"></div></div><b>01 · EXTRUDER</b><small id="mimicTemp">185°C avg.</small><span class="mini-state">RUNNING</span></div>
-            <div class="pipe-flow"><i></i><i></i><i></i></div>
-            <div class="flow-machine"><div class="machine-visual tank"><div class="tank-water"></div><div class="tank-pipe"></div></div><b>02 · VACUUM TANK</b><small id="mimicVacuum">-0.72 bar</small><span class="mini-state">RUNNING</span></div>
-            <div class="pipe-flow"><i></i><i></i><i></i></div>
-            <div class="flow-machine"><div class="machine-visual haul"><div class="roller"></div><div class="roller second"></div><div class="material"></div></div><b>03 · HAUL-OFF</b><small id="mimicSpeed">42.8 m/min</small><span class="mini-state">RUNNING</span></div>
-            <div class="pipe-flow"><i></i><i></i><i></i></div>
-            <div class="flow-machine"><div class="machine-visual cutter"><div class="cutter-blade"></div><div class="cutter-bed"></div></div><b>04 · CUTTER</b><small id="mimicCut">6.00 m length</small><span class="mini-state">RUNNING</span></div>
-            <div class="pipe-flow"><i></i><i></i><i></i></div>
-            <div class="flow-machine"><div class="machine-visual winder"><div class="coil"></div><div class="coil-core"></div></div><b>05 · WINDER</b><small id="mimicCoils">14 coils done</small><span class="mini-state">RUNNING</span></div>
-          </div>
-          <div class="mimic-legend"><span><i class="legend-dot green"></i> Running</span><span><i class="legend-dot amber"></i> Warning</span><span><i class="legend-dot red"></i> Fault</span><span><i class="legend-line"></i> Material flow</span></div>
-        </article>
-        <div class="mimic-details">
-          <article class="panel"><div class="detail-head"><span class="detail-number">01</span><div><b>EXTRUSION & MELT</b><small>Heating zones · screw drive</small></div></div><div class="detail-reading"><span>Average barrel temperature</span><strong id="mimicDetailTemp">186 °C</strong></div><div class="detail-reading"><span>Screw speed</span><strong id="mimicDetailRpm">78 RPM</strong></div></article>
-          <article class="panel"><div class="detail-head"><span class="detail-number">02</span><div><b>CALIBRATION & COOLING</b><small>Vacuum · cooling water</small></div></div><div class="detail-reading"><span>Vacuum pressure</span><strong id="mimicDetailVac">-0.72 bar</strong></div><div class="detail-reading"><span>Water temperature</span><strong id="mimicDetailWater">22.4 °C</strong></div></article>
-          <article class="panel"><div class="detail-head"><span class="detail-number">03</span><div><b>DOWNSTREAM & TAKE-UP</b><small>Puller · cutting · winding</small></div></div><div class="detail-reading"><span>Cut length</span><strong id="mimicDetailCut">6.00 m</strong></div><div class="detail-reading"><span>Completed coils</span><strong id="mimicDetailCoils">14</strong></div></article>
-          </div>
-        <div class="notice"><b>Simulation disclaimer:</b> All values and animations on this screen are generated demo data for presentation only. No PLC, HMI, sensor or physical machine is connected. This screen cannot start, stop or control machinery.</div>
-      </section>
-
-      <section class="page" id="page-process">
-        <div class="page-intro"><div><h2>Process parameters</h2><p>Key operating values across the extrusion line.</p></div><span class="subtle-tag">LIVE SIMULATION</span></div>
-        <div class="process-grid">
-          <article class="panel process-card"><div class="panel-head"><h3>Extruder temperature zones</h3><span class="unit-label">°C</span></div><div id="tempZones" class="zone-list"></div></article>
-          <article class="panel process-card"><div class="panel-head"><h3>Drive & motor</h3><span class="unit-label">LIVE VALUES</span></div><div class="parameter-list" id="driveParams"></div></article>
-          <article class="panel process-card"><div class="panel-head"><h3>Vacuum calibration</h3><span class="unit-label">LIVE VALUES</span></div><div class="parameter-list" id="vacuumParams"></div></article>
-          <article class="panel process-card"><div class="panel-head"><h3>Downstream process</h3><span class="unit-label">LIVE VALUES</span></div><div class="parameter-list" id="downstreamParams"></div></article>
-        </div>
-      </section>
-
-      <section class="page" id="page-production">
-        <div class="page-intro"><div><h2>Production analytics</h2><p>Shift performance and output monitoring.</p></div><span class="subtle-tag">SHIFT A · SIMULATED</span></div>
-        <div class="stats-grid compact-stats">
-          <article class="stat-card"><div class="stat-head"><span>TOTAL LENGTH</span><span class="stat-icon blue">↗</span></div><div class="stat-value"><strong id="prodLength">8,420</strong><em>m</em></div><div class="stat-foot"><span class="muted">Shift target</span><span>12,000 m</span></div></article>
-          <article class="stat-card"><div class="stat-head"><span>AVERAGE SPEED</span><span class="stat-icon cyan">⌁</span></div><div class="stat-value"><strong id="avgSpeed">41.6</strong><em>m/min</em></div><div class="stat-foot"><span class="green-text">● Within target</span></div></article>
-          <article class="stat-card"><div class="stat-head"><span>GOOD OUTPUT</span><span class="stat-icon purple">✓</span></div><div class="stat-value"><strong id="goodOutput">10,270</strong><em>kg</em></div><div class="stat-foot"><span class="muted">Illustrative estimate</span></div></article>
-          <article class="stat-card"><div class="stat-head"><span>COMPLETED COILS</span><span class="stat-icon amber">◉</span></div><div class="stat-value"><strong id="coilCount">14</strong><em>nos</em></div><div class="stat-foot"><span class="muted">Nominal coil length</span><span>600 m</span></div></article>
-        </div>
-        <article class="panel large-chart"><div class="panel-head"><div><h3>Output rate</h3><p>Illustrative production rate, updated automatically</p></div><span class="chart-unit">M / MIN</span></div><div class="chart-wrap tall"><canvas id="outputChart"></canvas></div></article>
-      </section>
-
-      <section class="page" id="page-energy">
-        <div class="page-intro"><div><h2>Energy monitoring</h2><p>Electrical overview for the simulated extrusion line.</p></div><span class="subtle-tag">SIMULATED METER VALUES</span></div>
-        <div class="stats-grid compact-stats">
-          <article class="stat-card"><div class="stat-head"><span>ACTIVE POWER</span><span class="stat-icon amber">ϟ</span></div><div class="stat-value"><strong id="activePower">68.2</strong><em>kW</em></div><div class="stat-foot"><span class="muted">Line total</span></div></article>
-          <article class="stat-card"><div class="stat-head"><span>ENERGY TODAY</span><span class="stat-icon blue">▤</span></div><div class="stat-value"><strong id="energyPage">186.4</strong><em>kWh</em></div><div class="stat-foot"><span class="muted">Daily consumption</span></div></article>
-          <article class="stat-card"><div class="stat-head"><span>LINE VOLTAGE</span><span class="stat-icon cyan">⌁</span></div><div class="stat-value"><strong id="voltage">414</strong><em>V</em></div><div class="stat-foot"><span class="green-text">● Balanced supply</span></div></article>
-          <article class="stat-card"><div class="stat-head"><span>POWER FACTOR</span><span class="stat-icon purple">◉</span></div><div class="stat-value"><strong id="powerFactor">0.96</strong><em>PF</em></div><div class="stat-foot"><span class="muted">Overall</span></div></article>
-        </div>
-        <div class="two-col"><article class="panel"><div class="panel-head"><div><h3>Electrical parameters</h3><p>Three-phase illustrative readings</p></div></div><div id="electricalParams" class="electrical-grid"></div></article><article class="panel"><div class="panel-head"><div><h3>Energy by asset</h3><p>Estimated daily share</p></div></div><div id="energyBreakdown" class="breakdown"></div></article></div>
-      </section>
-
-      <section class="page" id="page-alarms">
-        <div class="page-intro"><div><h2>Alarm & event log</h2><p>Simulated events for demonstration purposes.</p></div><button class="outline-btn" id="ackAll">Acknowledge all</button></div>
-        <div class="alarm-summary"><div><b id="criticalCount">1</b><span>Critical</span></div><div><b id="warningCount">1</b><span>Warning</span></div><div><b id="ackCount">0</b><span>Acknowledged</span></div></div>
-        <article class="panel table-panel"><div class="table-head"><h3>Recent events</h3><span class="unit-label">LATEST FIRST</span></div><div class="table-scroll"><table><thead><tr><th>TIME</th><th>SEVERITY</th><th>ASSET</th><th>DESCRIPTION</th><th>STATE</th></tr></thead><tbody id="alarmTable"></tbody></table></div></article>
-      </section>
-
-      <section class="page" id="page-reports">
-        <div class="page-intro"><div><h2>Reports centre</h2><p>Illustrative shift report snapshot.</p></div><button class="outline-btn" id="downloadReport">↓ Export demo CSV</button></div>
-        <div class="report-grid">
-          <article class="panel report-card"><span class="report-icon">▤</span><h3>Shift production</h3><p>Output, line speed and coil count for the current simulated shift.</p><span class="report-meta">SHIFT A · TODAY</span></article>
-          <article class="panel report-card"><span class="report-icon">ϟ</span><h3>Energy summary</h3><p>Estimated energy use, active power and specific energy indicators.</p><span class="report-meta">ENERGY · TODAY</span></article>
-          <article class="panel report-card"><span class="report-icon">⚑</span><h3>Alarm history</h3><p>Event log with severity, asset, timestamp and acknowledgement state.</p><span class="report-meta">EVENTS · LIVE DEMO</span></article>
-        </div>
-        <div class="notice"><b>Designed for your plant:</b> RMTECH can tailor dashboards, machine connectivity, user access, alarm workflows and reports to your actual equipment and process.</div>
-      </section>
-
-      <footer class="footer"><span>© 2026 RMTECH · INNOVATE • ENGINEER • TRANSFORM</span><span>RONAK MAKWANA · FOUNDER &amp; TECHNOLOGY DIRECTOR</span></footer>
+      <footer class="footer"><span>© 2026 RMTECH · INNOVATE • ENGINEER • TRANSFORM</span><span>RONAK MAKWANA · FOUNDER &amp; TECHNOLOGY DIRECTOR · SIMULATED DEMO DATA</span></footer>
     </main>
   </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="app.js"></script>
 </body>
 </html>

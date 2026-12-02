@@ -1,36 +1,39 @@
-# RMTECH Extrusion SCADA Demo — Branded V3
+# RMTECH Extrusion SCADA Demo — V4
 
-A static, browser-based industrial SCADA demonstration portal for RMTECH.
+Static, browser-only industrial SCADA demonstration for **RMTECH** (Ronak Makwana, Founder & Technology Director).
+Complete 11-station extrusion line mimic, alarm management, production / energy monitoring and reports.
 
-## Features
-- Five simulated assets: Extruder, Vacuum Tank, Haul-off, Cutter and Winder
-- Plant overview, animated line mimic, process values, production, energy, alarms and reports
-- Automatically changing demo values in the browser
-- Official RMTECH chrome-and-electric-blue logo and founder identity
-- Responsive layout for desktop, tablet and mobile
-- Alarm CSV export
-- No backend, PLC, MQTT broker, database or credentials required
+> **SIMULATION MODE · DEMO DATA ONLY · NO LIVE MACHINE CONNECTION.**
+> Every value is generated in the browser. No PLC, MQTT, database, server or API is used, and nothing here can control machinery.
 
-## Important
-All displayed values and alarms are **simulated demonstration data only**. This website does not connect to or control real machinery. Do not present the sample values as actual plant/customer data.
+## Stations (fixed left → right order)
+1 Main Extruder · 2 Co-Extruder · 3 Die Head · 4 Vacuum Tank · 5 Spray Tank · 6 Laser Printer · 7 Haul-Off · 8 Caterpillar Track · 9 Cutter · 10 Tilting Unit · 11 Coiler
 
-## Publish with GitHub Pages
-1. Create a separate public repository named `rmtech-scada-demo` under `rmtech-india`.
-2. Upload `index.html`, `styles.css`, `app.js`, and `README.md` to the repository root.
-3. Upload the complete folder contents, including the `assets/` folder and `assets/rmtech-logo.png` brand asset.
-4. In repository Settings → Pages, choose **Deploy from a branch**, branch `main`, folder `/ (root)`, then Save.
-5. After GitHub Pages publishes the site, add the custom domain `demo.rmtech.in` in the Pages settings.
-6. In Cloudflare DNS, create a CNAME record:
-   - Type: `CNAME`
-   - Name: `demo`
-   - Target: `rmtech-india.github.io`
-   - Proxy status: DNS only during initial GitHub Pages domain verification; enable proxy later only if the configuration is verified.
-7. Wait for DNS and HTTPS certificate provisioning, then test `https://demo.rmtech.in`.
+## Pages
+Overview · Line Mimic · Process · Production · Energy · Alarms · Reports · Machines (direct links: `#mimic`, `#alarms` …)
 
-Do not edit or delete the DNS records or repository used by the existing `rmtech.in` website.
+## Files
+```
+index.html      page shell
+styles.css      all styling (no external fonts/images)
+app.js          configuration, simulation, alarm engine, SVG mimic, pages
+assets/         RMTECH logo (full + small), favicons, identity image
+CNAME           demo.rmtech.in (keeps the custom domain when files are replaced)
+.nojekyll       tells GitHub Pages to serve files as-is
+```
 
+## How the simulation works
+One state object `S` drives everything. Line speed is the common reference: haul-off, caterpillar track, laser marking, cutter cycles, coil winding and production counts all derive from it. Pipe, belts, rollers, melt flow and coil rotate at speeds computed from `S`.
+Demo setpoints (line speed, cut length, coil length, targets, temperatures, thresholds) are in `CFG` at the top of `app.js`.
+Stations are defined in the `MACH` list; read-outs in `RD`. Adding machines/lines means extending those configuration objects.
 
-## V3 Machine Mimic upgrade
-- Enhanced process-flow screen with line KPIs, five-asset flow layout and process detail cards.
-- All mimic values are tied to the browser simulation and refresh automatically.
-- Explicit demo-only disclaimer; no physical machine controls or live connections.
+**Alarms** are derived from thresholds on the simulated values. The *Demo fault generator* (Line Mimic and Alarms pages) injects physical disturbances (e.g. zone-4 over-temperature) so alarms appear naturally. Rules: warnings close when cleared **and** acknowledged; critical alarms are latched — acknowledge any time, **Reset** only once the condition has cleared.
+
+## Deploy to GitHub Pages
+See the upload instructions delivered with this package. Upload the **contents** of this ZIP (not the ZIP, not an extra folder) to the repository root.
+
+## Known limitations
+- Data is simulated and not stored; reloading the page restarts the session. Earlier shifts/hours are illustrative.
+- Cut-to-length transfer (Cutter → Tilting Unit) and coil winding are shown as parallel take-off functions of one line; real lines usually use one or the other. Layout is illustrative, not to scale.
+- Faults do not trip the simulated line.
+- The mimic uses CSS `zoom` for scaling (Chrome, Edge, Safari, Firefox 126+).
